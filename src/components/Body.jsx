@@ -26,8 +26,8 @@ const Body = () => {
       const res = await fetch(
         "https://corsproxy.io/?url=" +
           encodeURIComponent(
-            "https://www.swiggy.com/dapi/restaurants/list/v5?lat=25.6039168&lng=85.1360248"
-          )
+            "https://www.swiggy.com/dapi/restaurants/list/v5?lat=25.6039168&lng=85.1360248",
+          ),
       );
 
       const json = await res.json();
@@ -66,7 +66,7 @@ const Body = () => {
 
   const handleSearch = () => {
     const result = restaurants.filter((r) =>
-      r.info.name.toLowerCase().includes(searchText.toLowerCase())
+      r.info.name.toLowerCase().includes(searchText.toLowerCase()),
     );
     setFiltered(result);
     setActiveFilter("search");
@@ -88,7 +88,6 @@ const Body = () => {
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-6">
-
       {/* -------- HERO + SEARCH -------- */}
       <div className="text-center mb-8">
         <h1 className="text-3xl font-bold mb-2">
@@ -113,11 +112,22 @@ const Body = () => {
 
       {/* -------- FILTERS -------- */}
       <div className="flex flex-wrap gap-3 mb-6">
-        <button  onClick={filterAll} className="btn bg-blue-600 text-white px-4 py-2 rounded-md">All</button>
-        <button onClick={filterTopRated} className="btn bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded-md  ">
+        <button
+          onClick={filterAll}
+          className="btn bg-blue-600 text-white px-4 py-2 rounded-md"
+        >
+          All
+        </button>
+        <button
+          onClick={filterTopRated}
+          className="btn bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded-md  "
+        >
           Top Rated
         </button>
-        <button onClick={filterFastDelivery} className="btn bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded-md">
+        <button
+          onClick={filterFastDelivery}
+          className="btn bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded-md"
+        >
           Fast Delivery
         </button>
 
