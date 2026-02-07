@@ -30,6 +30,10 @@ const Body = () => {
           ),
       );
 
+      // const res = await fetch(
+      //   "https://www.swiggy.com/dapi/restaurants/list/v5?lat=25.6039168&lng=85.1360248",
+      // );
+
       const json = await res.json();
 
       const data =

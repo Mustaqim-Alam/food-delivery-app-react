@@ -43,7 +43,7 @@ const AppLayout = () => {
       <UserContext.Provider value={{ loggedInUser: userName, setUserName }}>
         <div className="app">
           <Header />
-          <Outlet />
+          <Outlet /> 
         </div>
       </UserContext.Provider>
     </Provider>

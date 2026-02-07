@@ -15,6 +15,9 @@ const RestaurantMenu = () => {
 
   if (resInfo === null) return <Shimmer />;
 
+  console.log(resInfo?.cards[0]?.card?.card?.info);
+  
+
   const { name, cuisines, costForTwoMessage } =
     resInfo?.cards[0]?.card?.card?.info;
 
